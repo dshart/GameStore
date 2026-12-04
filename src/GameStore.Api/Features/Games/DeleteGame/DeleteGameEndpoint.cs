@@ -1,4 +1,6 @@
 using GameStore.Api.Data;
+using GameStore.Api.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameStore.Api.Features.Games.DeleteGame;
 
@@ -7,9 +9,12 @@ public static class DeleteGameEndpoint
     public static void MapDeleteGame(this IEndpointRouteBuilder app)
     {
         // DELETE /games/122233-434d-43434....
-        app.MapDelete("/{id}", (Guid id, GameStoreData data) =>
+        app.MapDelete("/{id}", (Guid id, GameStoreContext dbContext) =>
         {
-            data.RemoveGame(id);
+            dbContext.Games
+                .Where(game => game.Id == id)
+                .ExecuteDelete(); //no change tracking just sends request 
+
 
             return Results.NoContent();
         });
