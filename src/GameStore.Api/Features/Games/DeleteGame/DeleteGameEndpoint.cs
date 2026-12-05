@@ -11,7 +11,7 @@ public static class DeleteGameEndpoint
         // DELETE /games/122233-434d-43434....
         app.MapDelete("/{id}", (Guid id, GameStoreContext dbContext) =>
         {
-            dbContext.Games
+            dbContext.Games //batch delete
                 .Where(game => game.Id == id)
                 .ExecuteDelete(); //no change tracking just sends request 
 
